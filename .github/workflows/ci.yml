@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      VITE_SUPABASE_URL: https://example.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run test:run -- --reporter=verbose
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - run: npm run build
+
+  services:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [instagram, tiktok, youtube]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r services/${{ matrix.service }}/requirements.txt
+      - run: python -m compileall -q services/${{ matrix.service }}

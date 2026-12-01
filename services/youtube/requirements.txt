@@ -1,0 +1,12 @@
+yt-dlp
+beautifulsoup4
+requests
+scrapetube
+google-api-python-client
+supabase
+python-dotenv
+fastapi
+uvicorn
+matplotlib
+isodate
+APScheduler

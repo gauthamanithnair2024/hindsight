@@ -1,0 +1,29 @@
+# Triggers POST /daily-update (same API key as your app).
+# Required repo secrets: API_BASE_URL (your deployed services/instagram URL), HINDSIGHT_API_KEY
+name: Instagram daily update
+
+on:
+  schedule:
+    # Run daily at 2:00 AM UTC (adjust cron for your timezone if needed)
+    - cron: "0 2 * * *"
+  workflow_dispatch: # Manual trigger from Actions tab
+
+jobs:
+  call-daily-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secrets
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          HINDSIGHT_API_KEY: ${{ secrets.HINDSIGHT_API_KEY }}
+        run: |
+          if [ -z "$API_BASE_URL" ]; then echo "::error::API_BASE_URL secret is not set in this environment"; exit 1; fi
+          if [ -z "$HINDSIGHT_API_KEY" ]; then echo "::error::HINDSIGHT_API_KEY secret is not set in this environment"; exit 1; fi
+          echo "Secrets present (API_BASE_URL length=${#API_BASE_URL})"
+      - name: Call daily update endpoint
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          HINDSIGHT_API_KEY: ${{ secrets.HINDSIGHT_API_KEY }}
+        run: |
+          curl -sf -X POST "${API_BASE_URL}/daily-update" \
+            -H "Authorization: Bearer ${HINDSIGHT_API_KEY}"

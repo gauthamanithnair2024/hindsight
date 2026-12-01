@@ -1,0 +1,10 @@
+apify_client
+supabase
+python-dotenv
+requests
+fastapi
+uvicorn
+apscheduler
+pytz
+Pillow
+pillow-heif

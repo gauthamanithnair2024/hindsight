@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 45 93% 47%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 45 93% 85%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 45 10% 93%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 45 93% 47%;
+
+    --radius: 0.25rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 45 93% 47%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 45 10% 93%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 0%;
+    --sidebar-ring: 45 93% 47%;
+
+    --brand: 27 96% 61%;
+    --brand-foreground: 31 97% 72%;
+  }
+
+  /* AI Brain chat component theme */
+  :root {
+    --bg-0: #FAF9F5;
+    --bg-000: #FAF9F5;
+    --bg-100: #FFFFFF;
+    --bg-200: #F0EEE6;
+    --bg-300: #DDDDDD;
+    --text-100: #1F1E1D;
+    --text-200: #3D3D3A;
+    --text-300: #73726C;
+    --text-400: #888888;
+    --text-500: #999999;
+    --accent-brain: #D97757;
+    --accent-brain-hover: #C6613F;
+  }
+
+  .dark {
+    --bg-0: #212121;
+    --bg-000: #212121;
+    --bg-100: #262624;
+    --bg-200: #30302E;
+    --bg-300: #454540;
+    --text-100: #ECECEC;
+    --text-200: #E1E1E0;
+    --text-300: #B4B4B4;
+    --text-400: #8A8A88;
+    --text-500: #6B6B65;
+    --accent-brain: #D2996E;
+    --accent-brain-hover: #E5AA7F;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 45 93% 47%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 45 30% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 45 93% 47%;
+
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 45 93% 47%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 45 93% 47%;
+
+    --brand: 27 96% 61%;
+    --brand-foreground: 31 97% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    min-height: 100vh;
+    height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+
+  html {
+    overscroll-behavior: none;
+    height: 100%;
+  }
+
+  #root {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+    box-shadow: 4px 4px 0 hsl(var(--border));
+  }
+
+  .brutal-shadow {
+    box-shadow: 4px 4px 0 hsl(var(--border));
+  }
+
+  .brutal-shadow-lg {
+    box-shadow: 6px 6px 0 hsl(var(--border));
+  }
+
+  .brutal-border {
+    border: 2px solid hsl(var(--border));
+  }
+
+  .brutal-button {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    border: 2px solid hsl(var(--border));
+    box-shadow: 4px 4px 0 hsl(var(--border));
+    transition: all 0.15s ease;
+  }
+
+  .brutal-button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 hsl(var(--border));
+  }
+
+  .brutal-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 hsl(var(--border));
+  }
+
+  .brutal-input {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+  }
+
+  .brutal-input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 3px 3px 0 hsl(var(--primary));
+  }
+
+  /* Legacy class mappings - keep these as no-ops or minimal styles so nothing breaks */
+  .gradient-text {
+    color: hsl(var(--primary));
+    font-weight: 700;
+  }
+
+  .glass-effect {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+    box-shadow: 4px 4px 0 hsl(var(--border));
+  }
+
+  .glass-card {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+    box-shadow: 4px 4px 0 hsl(var(--border));
+  }
+
+  .premium-card {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+    box-shadow: 4px 4px 0 hsl(var(--border));
+  }
+
+  .cyber-dark {
+    background: hsl(var(--background));
+  }
+
+  .neon-gradient {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+
+  .neon-gradient-hover {
+    background: hsl(var(--foreground) / 0.85);
+  }
+
+  .floating-shadow {
+    box-shadow: 4px 4px 0 hsl(var(--border));
+  }
+
+  .hover-scale {
+    transition: all 0.15s ease;
+  }
+
+  .hover-scale:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 hsl(var(--border));
+  }
+
+  .neon-glow {
+    /* removed */
+  }
+
+  .particle-burst,
+  .particle-burst::before,
+  .particle-burst::after {
+    animation: none;
+    background: none;
+  }
+
+  .crypto-grid {
+    background: hsl(var(--background));
+  }
+
+  .crypto-grid::before {
+    display: none;
+  }
+
+  .cyber-border {
+    border: 2px solid hsl(var(--border));
+    background: hsl(var(--card));
+  }
+
+  .web3-accent {
+    display: none;
+  }
+
+  .sidebar-trigger {
+    @apply p-2 rounded-sm transition-all duration-200 brutal-border;
+  }
+}
+
+.font-space,
+.font-poppins,
+.font-inter {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.animate-hex-spin {
+  animation: none;
+}
+
+.animate-glow {
+  animation: none;
+}
+
+.animate-particle-burst {
+  animation: none;
+}
+
+/* AI Brain chat - custom scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-300) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--bg-300);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-400);
+}
